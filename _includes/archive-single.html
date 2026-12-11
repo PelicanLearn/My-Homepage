@@ -51,11 +51,28 @@
     {% elsif post.excerpt and site.read_more == 'enabled' %}
     <p class="archive__item-excerpt" itemprop="description"><p>{{ post.excerpt | markdownify | remove: '<p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong></p></p>
     {% endif %}
-    
+
     {% if post.citation %}
       <p>Recommended citation: {{ post.citation }}</p>
     {% endif %}
-    
+
+    {% if post.presentation or post.camera_ready_deadline or post.camera_ready_requirements or post.status_note %}
+      <div class="archive__item-publication-status">
+        {% if post.presentation %}
+          <p><strong>Presentation:</strong> {{ post.presentation }}</p>
+        {% endif %}
+        {% if post.camera_ready_deadline %}
+          <p><strong>Camera-ready deadline:</strong> {{ post.camera_ready_deadline }}</p>
+        {% endif %}
+        {% if post.camera_ready_requirements %}
+          <p><strong>Camera-ready requirements:</strong> {{ post.camera_ready_requirements }}</p>
+        {% endif %}
+        {% if post.status_note %}
+          <p><strong>Status note:</strong> {{ post.status_note }}</p>
+        {% endif %}
+      </div>
+    {% endif %}
+
     {% if post.paperurl or post.slidesurl or post.bibtexurl or post.codeurl %}
       <p>
         {% if post.paperurl %}
@@ -74,6 +91,10 @@
           <a href="{{ post.codeurl }}">GitHub</a>
         {% endif %}
       </p>
+    {% endif %}
+
+    {% if post.codestatus %}
+      <p class="archive__item-code-status"><strong>Code status:</strong> {{ post.codestatus }}</p>
     {% endif %}
 
   </article>
